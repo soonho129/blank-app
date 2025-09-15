@@ -176,8 +176,9 @@ def render_public_dashboard(df: pd.DataFrame):
             st.write("공개 데이터에 'date' 컬럼이 없습니다. (원본을 확인하세요.)")
     with col2:
         st.subheader("기본 통계")
-        st.metric("관측 기간 시작", df['date'].min() if 'date' in df.columns else "N/A")
-        st.metric("관측 기간 종료 (오늘 기준 필터 적용)", df['date'].max() if 'date' in df.columns else "N/A")
+        # line 179 (수정됨)
+        st.metric("관측 기간 시작", df['date'].min().strftime("%Y-%m-%d") if 'date' in df.columns else "N/A")
+        st.metric("관측 기간 종료 (오늘 기준 필터 적용)",df['date'].max().strftime("%Y-%m-%d") if 'date' in df.columns else "N/A")
         st.write("요약 통계")
         st.write(df.describe(include='all'))
 
